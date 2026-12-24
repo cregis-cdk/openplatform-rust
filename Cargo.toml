@@ -1,0 +1,23 @@
+[package]
+name = "openplatform-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "Cregis OpenPlatform SDK for Rust"
+license = "MIT"
+repository = "https://github.com/cregis-kit/openplatform-rust"
+readme = "README.md"
+keywords = ["cregis", "openplatform", "sdk", "custody", "blockchain"]
+categories = ["api-bindings"]
+
+[lib]
+name = "openplatform_sdk"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+md-5 = "0.10"
+hmac = "0.12"
+sha2 = "0.10"
+rand = "0.8"
