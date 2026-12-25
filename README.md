@@ -131,9 +131,9 @@ fn main() -> Result<(), openplatform_sdk::Error> {
     })?;
     println!("open in browser: {}", auth.authorize_url);
 
-    // 3. 用户在授权页确认后，前端把授权记录 ID（authorizeId）回传后端；
+    // 3. 用户在授权页确认后，前端把授权记录 ID（authorizationId）回传后端；
     //    后续所有业务接口统一使用它作为 authorization_id（Resource 签名）。
-    let authorization_id = "authorizeId-from-frontend";
+    let authorization_id = "authorizationId-from-frontend";
     let unit_id = 80;
 
     // 4. 查询财务单元账户
@@ -177,7 +177,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
 }
 ```
 
-> 授权链路：授权页调用 Custody 内部接口完成授权 → Custody 回调网关写入授权记录 → 授权页把 `authorizeId` 返回给前端。`/api/thirdparty/oauth/verify` 是 Custody 内部接口，SDK 不提供。
+> 授权链路：授权页调用 Custody 内部接口完成授权 → Custody 回调网关写入授权记录 → 授权页把 `authorizationId` 返回给前端。`/api/thirdparty/oauth/verify` 是 Custody 内部接口，SDK 不提供。
 
 ---
 
@@ -246,7 +246,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
 | `timestamp` | Unix 时间戳，**秒** |
 | `nonce` | 32 位 `A-Za-z0-9` 随机串（`OsRng` 密码学安全随机数） |
 | `signature` | 32 位小写十六进制 MD5 |
-| `authorizationId` | 仅 Resource 签名存在，值为授权记录 ID（`authorizeId`） |
+| `authorizationId` | 仅 Resource 签名存在，值为授权记录 ID |
 
 ### 两类签名
 
@@ -302,7 +302,7 @@ SDK 导出的底层辅助函数与类型（可单独使用，便于测试或自�
 ### 约定
 
 - 所有业务接口均为 `POST`，路径以 `/api/thirdparty/` 开头；SDK 拼接 `base_url` 时自动处理两端多余的 `/`。
-- 方法都定义在 `CregisClient` 上；「签名」列 `Basic` / `Resource` 表示使用的签名类型，参数中的 `authorization_id: &str` 即授权页返回的 `authorizeId`。
+- 方法都定义在 `CregisClient` 上；「签名」列 `Basic` / `Resource` 表示使用的签名类型，参数中的 `authorization_id: &str` 即授权页返回的 `authorizationId`。
 - 以下示例中的 `client` 与 `authorization_id` 沿用[快速开始](#快速开始)中已创建的变量。
 - 响应信封为 `{ "code": …, "message": …, "data": …, "traceId": … }`；`code` 为 `0` 或 `200` 视为成功，`data` 会被解包为对应返回类型。
 - 请求中的可选字段均为 `Option<T>`，`None` 不参与序列化。
@@ -383,7 +383,7 @@ let board = client.init_board(
 > - `register_merchant` 不带 `authorizationId`，使用 Basic 签名；
 > - `register_merchant_with_authorization` 传入 `authorizationId`，使用 Resource 签名并在 `basic.authorizationId` 中携带。网关校验授权记录并据此注入 `belongToResourceKey`（`belongToResourceKey` 由网关解析，不能自行指定）。
 > - 典型场景：把客户企业金库托管到该企业已开通的 **DEDICATED 企业 TEE** 环境时，只需传该企业对应的 `authorizationId`。`MerchantRegisterRequest` 不包含 `envMode` / `hostEcode` 字段，这些字段即使传入也会被网关剥离，不能自行指定。
-> - `MerchantRegisterResult`：`ecode`、`vault_code`、`authorized_id`（首次注册时返回，等同于 `authorizeId`，可直接作为后续 `authorizationId`）、`resource_access_key`、`already_exists`、`merchant`。
+> - `MerchantRegisterResult`：`ecode`、`vault_code`、`authorized_id`（首次注册时返回，即 `authorizationId`，可直接作为后续 `authorizationId`）、`resource_access_key`、`already_exists`、`merchant`。
 > - `update_board` 走审批流，返回审批任务 `WCCIPCmdAuditTask`（不是更新后的 Board）；`UpdateBoardRequest` 字段全部可选。
 
 ### 财务单元 Treasury Unit

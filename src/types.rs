@@ -924,7 +924,7 @@ pub struct Merchant {
 pub struct MerchantRegisterResult {
     pub ecode: String,
     pub vault_code: String,
-    /// Gateway-side authorization record id (same value as `authorizeId`),
+    /// Gateway-side authorization record id (same value as `authorizationId`),
     /// usable directly as `basic.authorizationId` for subsequent resource calls.
     pub authorized_id: Option<String>,
     /// Enterprise resource key returned by the upstream custody service.
