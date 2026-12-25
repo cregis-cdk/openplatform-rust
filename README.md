@@ -900,8 +900,9 @@ fn print_addresses(page: &PaginatedResponse<ProjectUnitAccountAddress>) {
 | 环境 | Base URL |
 |------|----------|
 | 本地 | `http://127.0.0.1:1000` |
-| SIT（测试） | `https://custody-sit.cregis.ae/openplatform` |
-| 生产 | `https://custody.cregis.ae/openplatform` |
+| SIT 沙箱 | `https://custody-sit.cregis.ae/openplatform` |
+| Keyfort 沙箱 | `https://custody.cregis.ae/openplatform` |
+| Keyfort 生产 | `https://keyfort.cregis.com/openplatform` |
 
 SDK 会自动拼接 `/api/thirdparty/...` 路径，`base_url` 末尾的 `/` 会被自动去除。跨环境混用 `authorizationId` / `appSecret` 会得到 `40102`、`40301` 或 `400103`。
 
