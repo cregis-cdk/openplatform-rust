@@ -25,11 +25,11 @@ fn assert_sdk_headers(request: &RecordedRequest) {
     );
     assert_eq!(
         request.headers.get("user-agent").map(String::as_str),
-        Some("github.com/cregis-kit/openplatform-rust/0.1.0 (rust)")
+        Some("github.com/cregis-cdk/openplatform-rust/0.1.0 (rust)")
     );
     assert_eq!(
         request.headers.get("x-sdk-name").map(String::as_str),
-        Some("github.com/cregis-kit/openplatform-rust")
+        Some("github.com/cregis-cdk/openplatform-rust")
     );
     assert_eq!(
         request.headers.get("x-sdk-version").map(String::as_str),

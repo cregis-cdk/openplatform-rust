@@ -64,7 +64,7 @@ cargo add openplatform-sdk
 
 ```toml
 [dependencies]
-openplatform-sdk = { git = "https://github.com/cregis-kit/openplatform-rust" }
+openplatform-sdk = { git = "https://github.com/cregis-cdk/openplatform-rust" }
 ```
 
 Crate 名 `openplatform-sdk`，库名 `openplatform_sdk`。
@@ -194,8 +194,8 @@ SDK 内置的 `sort_keys` / `serialize_with_sorted_keys` / `calculate_basic_sign
 | 请求头 | 值 |
 |--------|-----|
 | `Content-Type` | `application/json` |
-| `User-Agent` | `github.com/cregis-kit/openplatform-rust/0.1.0 (rust)` |
-| `X-SDK-Name` | `github.com/cregis-kit/openplatform-rust` |
+| `User-Agent` | `github.com/cregis-cdk/openplatform-rust/0.1.0 (rust)` |
+| `X-SDK-Name` | `github.com/cregis-cdk/openplatform-rust` |
 | `X-SDK-Version` | `0.1.0` |
 | `X-SDK-Language` | `rust` |
 

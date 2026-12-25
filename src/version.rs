@@ -4,7 +4,7 @@
 //! API logs, so keep them in sync with `Cargo.toml`.
 
 /// Package / SDK identifier reported to the gateway.
-pub const SDK_NAME: &str = "github.com/cregis-kit/openplatform-rust";
+pub const SDK_NAME: &str = "github.com/cregis-cdk/openplatform-rust";
 
 /// Package version — bump together with `Cargo.toml`.
 pub const SDK_VERSION: &str = env!("CARGO_PKG_VERSION");
