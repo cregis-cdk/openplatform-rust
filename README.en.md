@@ -25,7 +25,7 @@
 
 The official Rust SDK for Cregis Custody OpenPlatform. The crate name is `openplatform-sdk`, the library name is `openplatform_sdk`, and the current version is `0.1.0`. It covers all 26 business endpoints (27 client methods) across **OAuth authorization, merchant / user / Board, treasury units, addresses, coins / fund control / whitelist, payout / pooling, task approval, transaction record queries, and callback signature verification**.
 
-- **Purely synchronous API**: built on `reqwest` blocking + rustls, no dependency on system OpenSSL, and no async runtime required; `CregisClient` is `Send + Sync` and can be shared across threads in an `Arc`
+- **Purely synchronous API**: built on `reqwest` blocking + rustls, no dependency on system OpenSSL, and no async runtime required; `CregisCdkClient` is `Send + Sync` and can be shared across threads in an `Arc`
 - **Automatic signing**: Basic (OAuth, merchant registration without authorization) and Resource (all other business endpoints, `basic.authorizationId`); `timestamp`, `nonce`, and signatures are generated automatically
 - **Normalization consistent with the gateway**: recursive key sorting for nested objects and objects inside arrays (UTF-16 code unit order); `null` and integer-valued float handling match the Node SDK
 - **Unified error model**: `Error` / `SdkError`, preserving the gateway business code `api_code`, `trace_id`, and the custody error table (constants, categories, retryability)
@@ -132,7 +132,7 @@ Complete flow: build the client → get the authorization URL → query treasury
 
 ```rust
 use openplatform_sdk::{
-    CreatePayoutRequest, CregisClient, GetAuthorizationUrlRequest, PayTo, SdkConfig,
+    CreatePayoutRequest, CregisCdkClient, GetAuthorizationUrlRequest, PayTo, SdkConfig,
     SubmitTaskRequest,
 };
 
@@ -143,7 +143,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
         .app_id("550e8400-e29b-41d4-a716-446655440000")
         .app_secret("your-app-secret")
         .build()?;
-    let client = CregisClient::new(config)?;
+    let client = CregisCdkClient::new(config)?;
 
     // 2. Get the authorization URL (Basic signature) to be opened by the frontend
     //    Note: omit `permissions` — the gateway writes it to the URL as JSON,
@@ -214,7 +214,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
 
 ```rust
 use std::time::Duration;
-use openplatform_sdk::{CregisClient, SdkConfig};
+use openplatform_sdk::{CregisCdkClient, SdkConfig};
 
 fn main() -> Result<(), openplatform_sdk::Error> {
     let config = SdkConfig::builder()
@@ -226,7 +226,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
         .callback_timestamp_tolerance_ms(300_000)    // optional: callback timestamp tolerance window (ms)
         .build()?;
 
-    let client = CregisClient::new(config)?;
+    let client = CregisCdkClient::new(config)?;
     println!("base_url = {}", client.config().base_url);
     Ok(())
 }
@@ -242,9 +242,9 @@ fn main() -> Result<(), openplatform_sdk::Error> {
 | `callback_timestamp_tolerance_ms` | `u64` | `300000` (5 minutes) | Maximum allowed time deviation of the callback `X-Timestamp`; `0` disables the replay window check |
 
 - Validation failures return `Error::Config` with error codes `CONFIG_MISSING_BASE_URL` / `CONFIG_MISSING_APP_ID` / `CONFIG_INVALID_APP_ID` / `CONFIG_MISSING_APP_SECRET`.
-- `SdkConfig::new(base_url, app_id, app_secret)` directly constructs a default config without immediate validation; validation happens on `SdkConfig::validate()` or `CregisClient::new`.
-- `CregisClient::config()` returns `&SdkConfig`, and `CregisClient::callback_service()` returns the built-in `&CallbackService`.
-- `Debug` output masks `app_secret` (`SdkConfig` displays `***`, and `CregisClient` does not output the secret).
+- `SdkConfig::new(base_url, app_id, app_secret)` directly constructs a default config without immediate validation; validation happens on `SdkConfig::validate()` or `CregisCdkClient::new`.
+- `CregisCdkClient::config()` returns `&SdkConfig`, and `CregisCdkClient::callback_service()` returns the built-in `&CallbackService`.
+- `Debug` output masks `app_secret` (`SdkConfig` displays `***`, and `CregisCdkClient` does not output the secret).
 
 ---
 
@@ -329,7 +329,7 @@ Low-level helper functions and types exported by the SDK (usable standalone for 
 ### Conventions
 
 - All business endpoints use `POST` and path prefix `/api/thirdparty/`; the SDK handles redundant `/` on either side when joining `base_url`.
-- All methods are defined on `CregisClient`; the "Signature" column shows `Basic` / `Resource`, indicating the signature type used. The `authorization_id: &str` parameter is the `authorizationId` returned by the authorization page.
+- All methods are defined on `CregisCdkClient`; the "Signature" column shows `Basic` / `Resource`, indicating the signature type used. The `authorization_id: &str` parameter is the `authorizationId` returned by the authorization page.
 - The `client` and `authorization_id` in the examples below reuse the variables created in [Quick Start](#quick-start).
 - The response envelope is `{ "code": …, "message": …, "data": …, "traceId": … }`; `code` of `0` or `200` is treated as success, and `data` is unwrapped into the corresponding return type.
 - Optional request fields are `Option<T>`; `None` is not serialized.
@@ -857,9 +857,9 @@ HTTP error statuses without an envelope map to fixed messages: `400` Bad request
 - When retrying, use backoff and be mindful of business idempotency (`orderId` / `businessId`).
 
 ```rust
-use openplatform_sdk::{CreatePayoutRequest, CregisClient, Error, ErrorCode};
+use openplatform_sdk::{CreatePayoutRequest, CregisCdkClient, Error, ErrorCode};
 
-fn submit_payout(client: &CregisClient, authorization_id: &str, request: &CreatePayoutRequest) {
+fn submit_payout(client: &CregisCdkClient, authorization_id: &str, request: &CreatePayoutRequest) {
     match client.create_payout(authorization_id, request) {
         Ok(task) => println!("payout task: {} ({})", task.task_id, task.state),
         Err(Error::Api(err)) if err.code == ErrorCode::CustodyStateError => {

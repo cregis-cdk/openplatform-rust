@@ -9,7 +9,7 @@
 //! ## Example
 //!
 //! ```no_run
-//! use openplatform_sdk::{CregisClient, SdkConfig, GetAuthorizationUrlRequest};
+//! use openplatform_sdk::{CregisCdkClient, SdkConfig, GetAuthorizationUrlRequest};
 //!
 //! fn main() -> Result<(), openplatform_sdk::Error> {
 //!     let config = SdkConfig::builder()
@@ -18,7 +18,7 @@
 //!         .app_secret("test-app-secret")
 //!         .build()?;
 //!
-//!     let client = CregisClient::new(config)?;
+//!     let client = CregisCdkClient::new(config)?;
 //!
 //!     let auth = client.get_authorization_url(&GetAuthorizationUrlRequest {
 //!         state: Some("random-state".into()),
@@ -41,7 +41,11 @@ pub mod version;
 mod http;
 
 pub use callback::*;
-pub use client::CregisClient;
+pub use client::CregisCdkClient;
+
+/// Deprecated alias for [`CregisCdkClient`].
+#[deprecated(note = "use CregisCdkClient instead")]
+pub type CregisClient = CregisCdkClient;
 pub use config::*;
 pub use custody_errors::*;
 pub use error::*;

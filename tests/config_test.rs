@@ -1,7 +1,7 @@
 use std::time::Duration;
 
 use openplatform_sdk::{
-    CregisClient, Error, ErrorCode, SdkConfig, DEFAULT_CALLBACK_TIMESTAMP_TOLERANCE_MS,
+    CregisCdkClient, Error, ErrorCode, SdkConfig, DEFAULT_CALLBACK_TIMESTAMP_TOLERANCE_MS,
     DEFAULT_TIMEOUT,
 };
 
@@ -100,11 +100,11 @@ fn missing_app_secret_is_rejected() {
 fn validate_is_called_by_new() {
     let config = SdkConfig::new("http://127.0.0.1:1000", APP_ID, APP_SECRET);
     assert!(config.validate().is_ok());
-    let client = CregisClient::new(config).unwrap();
+    let client = CregisCdkClient::new(config).unwrap();
     assert_eq!(client.config().app_id, APP_ID);
 
     let invalid = SdkConfig::new("", APP_ID, APP_SECRET);
-    let err = CregisClient::new(invalid).unwrap_err();
+    let err = CregisCdkClient::new(invalid).unwrap_err();
     assert_eq!(err.code(), ErrorCode::ConfigMissingBaseUrl);
     assert!(matches!(err, Error::Config(_)));
 }
@@ -117,7 +117,7 @@ fn debug_output_masks_app_secret() {
     assert!(!debug.contains(APP_SECRET));
     assert!(debug.contains("***"));
 
-    let client = CregisClient::new(config).unwrap();
+    let client = CregisCdkClient::new(config).unwrap();
     let debug = format!("{client:?}");
     assert!(!debug.contains(APP_SECRET));
 }

@@ -12,7 +12,7 @@ pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(30);
 /// Default callback timestamp tolerance (5 minutes in milliseconds).
 pub const DEFAULT_CALLBACK_TIMESTAMP_TOLERANCE_MS: u64 = 5 * 60 * 1000;
 
-/// Configuration for [`crate::CregisClient`].
+/// Configuration for [`crate::CregisCdkClient`].
 ///
 /// Construct with [`SdkConfig::builder`] (validates on [`SdkConfigBuilder::build`])
 /// or with [`SdkConfig::new`] followed by [`SdkConfig::validate`].
@@ -53,7 +53,7 @@ impl SdkConfig {
     /// Create a configuration with the default timeout and callback tolerance.
     ///
     /// The configuration is not validated until [`SdkConfig::validate`] or
-    /// [`crate::CregisClient::new`] is called. Prefer [`SdkConfig::builder`].
+    /// [`crate::CregisCdkClient::new`] is called. Prefer [`SdkConfig::builder`].
     pub fn new(
         base_url: impl Into<String>,
         app_id: impl Into<String>,

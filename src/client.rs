@@ -21,22 +21,22 @@ use crate::types::*;
 ///
 /// All methods are synchronous and the client is `Send + Sync`, so it can be
 /// shared across threads (e.g. behind an `Arc`).
-pub struct CregisClient {
+pub struct CregisCdkClient {
     config: SdkConfig,
     http: HttpClient,
     callback_service: CallbackService,
 }
 
-impl fmt::Debug for CregisClient {
+impl fmt::Debug for CregisCdkClient {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CregisClient")
+        f.debug_struct("CregisCdkClient")
             .field("base_url", &self.config.base_url)
             .field("app_id", &self.config.app_id)
             .finish_non_exhaustive()
     }
 }
 
-impl CregisClient {
+impl CregisCdkClient {
     /// Create a client from a validated [`SdkConfig`].
     pub fn new(config: SdkConfig) -> Result<Self, Error> {
         config.validate()?;
@@ -580,7 +580,7 @@ impl CregisClient {
 
     /// Verify a callback and dispatch to the business handler.
     ///
-    /// See [`CregisClient::verify_callback`] for the checks performed before
+    /// See [`CregisCdkClient::verify_callback`] for the checks performed before
     /// the handler runs.
     pub fn on_callback<F>(&self, request: &CallbackRequest, handler: F) -> Result<(), Error>
     where

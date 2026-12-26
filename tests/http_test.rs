@@ -11,7 +11,7 @@ use common::{
 };
 use openplatform_sdk::{
     calculate_basic_signature, calculate_resource_signature, AccountAddressVO, AddUserRequest,
-    CreatePayoutRequest, CreateTreasuryUnitRequest, CreateUnitAddressRequest, CregisClient, Error,
+    CreatePayoutRequest, CreateTreasuryUnitRequest, CreateUnitAddressRequest, CregisCdkClient, Error,
     ErrorCode, GetAuthorizationUrlRequest, GetUnitAddressRequest, MerchantRegisterRequest,
     PaginationQuery, PayTo, QueryCondition, SdkConfig, SubmitTaskRequest, TaskDetailQuery,
     TaskListQuery, UnitAccount, WhiteListCreateRequest,
@@ -78,8 +78,8 @@ fn assert_resource_signature(request: &RecordedRequest, authorization_id: &str) 
     assert_eq!(signature, expected);
 }
 
-fn client_for(server: &MockServer) -> CregisClient {
-    CregisClient::new(test_config(&server.base_url())).unwrap()
+fn client_for(server: &MockServer) -> CregisCdkClient {
+    CregisCdkClient::new(test_config(&server.base_url())).unwrap()
 }
 
 #[test]
@@ -674,7 +674,7 @@ fn timeout_maps_to_retryable_http_error() {
         .timeout_ms(100)
         .build()
         .unwrap();
-    let client = CregisClient::new(config).unwrap();
+    let client = CregisCdkClient::new(config).unwrap();
 
     let err = client
         .list_unit_account(TEST_AUTHORIZATION_ID, 7)
@@ -692,7 +692,7 @@ fn connection_failure_maps_to_retryable_network_error() {
     let addr = listener.local_addr().unwrap();
     drop(listener);
 
-    let client = CregisClient::new(test_config(&format!("http://{addr}"))).unwrap();
+    let client = CregisCdkClient::new(test_config(&format!("http://{addr}"))).unwrap();
     let err = client
         .list_unit_account(TEST_AUTHORIZATION_ID, 7)
         .unwrap_err();
@@ -706,7 +706,7 @@ fn connection_failure_maps_to_retryable_network_error() {
 #[test]
 fn client_is_send_and_sync() {
     fn assert_send_sync<T: Send + Sync>() {}
-    assert_send_sync::<CregisClient>();
+    assert_send_sync::<CregisCdkClient>();
     assert_send_sync::<openplatform_sdk::CallbackService>();
 }
 

@@ -25,7 +25,7 @@
 
 Cregis Custody OpenPlatform 的官方 Rust SDK，crate 名 `openplatform-sdk`、库名 `openplatform_sdk`，当前版本 `0.1.0`。覆盖 **OAuth 授权、商户 / 用户 / Board、财务单元（Treasury Unit）、地址、币种 / 资金控制 / 白名单、出金 / 归集、任务审批、交易记录查询、回调验签** 全部 26 个业务接口（27 个客户端方法）。
 
-- **纯同步 API**：基于 `reqwest` blocking + rustls，不依赖系统 OpenSSL，无需 async 运行时；`CregisClient` 为 `Send + Sync`，可放入 `Arc` 在多线程中共享
+- **纯同步 API**：基于 `reqwest` blocking + rustls，不依赖系统 OpenSSL，无需 async 运行时；`CregisCdkClient` 为 `Send + Sync`，可放入 `Arc` 在多线程中共享
 - **自动签名**：Basic（OAuth、无授权注册商户）与 Resource（业务接口，`basic.authorizationId`）；`timestamp`、`nonce` 与签名自动生成
 - **规范化与网关一致**：嵌套对象、数组内对象的 key 递归排序（UTF-16 码元顺序），`null` 与整数浮点处理与 Node SDK 一致
 - **统一错误模型**：`Error` / `SdkError`，保留网关业务码 `api_code`、`trace_id` 与托管错误表（常量、分类、是否可重试）
@@ -132,7 +132,7 @@ Crate 名 `openplatform-sdk`，库名 `openplatform_sdk`；仓库地址 <https:/
 
 ```rust
 use openplatform_sdk::{
-    CreatePayoutRequest, CregisClient, GetAuthorizationUrlRequest, PayTo, SdkConfig,
+    CreatePayoutRequest, CregisCdkClient, GetAuthorizationUrlRequest, PayTo, SdkConfig,
     SubmitTaskRequest,
 };
 
@@ -143,7 +143,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
         .app_id("550e8400-e29b-41d4-a716-446655440000")
         .app_secret("your-app-secret")
         .build()?;
-    let client = CregisClient::new(config)?;
+    let client = CregisCdkClient::new(config)?;
 
     // 2. 获取授权地址（Basic 签名），交给前端打开
     //    注意：permissions 请省略——网关以 JSON 写入 URL，授权页却按逗号拆分，
@@ -211,7 +211,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
 
 ```rust
 use std::time::Duration;
-use openplatform_sdk::{CregisClient, SdkConfig};
+use openplatform_sdk::{CregisCdkClient, SdkConfig};
 
 fn main() -> Result<(), openplatform_sdk::Error> {
     let config = SdkConfig::builder()
@@ -223,7 +223,7 @@ fn main() -> Result<(), openplatform_sdk::Error> {
         .callback_timestamp_tolerance_ms(300_000)    // 可选：回调时间戳容忍窗口（毫秒）
         .build()?;
 
-    let client = CregisClient::new(config)?;
+    let client = CregisCdkClient::new(config)?;
     println!("base_url = {}", client.config().base_url);
     Ok(())
 }
@@ -239,9 +239,9 @@ fn main() -> Result<(), openplatform_sdk::Error> {
 | `callback_timestamp_tolerance_ms` | `u64` | `300000`（5 分钟） | 回调 `X-Timestamp` 允许的最大时间偏差；`0` 表示关闭重放窗口检查 |
 
 - 校验失败返回 `Error::Config`，错误码为 `CONFIG_MISSING_BASE_URL` / `CONFIG_MISSING_APP_ID` / `CONFIG_INVALID_APP_ID` / `CONFIG_MISSING_APP_SECRET`。
-- `SdkConfig::new(base_url, app_id, app_secret)` 可直接构造默认配置，但不会立即校验；`SdkConfig::validate()` 或 `CregisClient::new` 时才校验。
-- `CregisClient::config()` 返回 `&SdkConfig`，`CregisClient::callback_service()` 返回内置 `&CallbackService`。
-- `Debug` 输出会屏蔽 `app_secret`（`SdkConfig` 显示为 `***`，`CregisClient` 不输出密钥）。
+- `SdkConfig::new(base_url, app_id, app_secret)` 可直接构造默认配置，但不会立即校验；`SdkConfig::validate()` 或 `CregisCdkClient::new` 时才校验。
+- `CregisCdkClient::config()` 返回 `&SdkConfig`，`CregisCdkClient::callback_service()` 返回内置 `&CallbackService`。
+- `Debug` 输出会屏蔽 `app_secret`（`SdkConfig` 显示为 `***`，`CregisCdkClient` 不输出密钥）。
 
 ---
 
@@ -326,7 +326,7 @@ SDK 导出的底层辅助函数与类型（可单独使用，便于测试或自�
 ### 约定
 
 - 所有业务接口均为 `POST`，路径以 `/api/thirdparty/` 开头；SDK 拼接 `base_url` 时自动处理两端多余的 `/`。
-- 方法都定义在 `CregisClient` 上；「签名」列 `Basic` / `Resource` 表示使用的签名类型，参数中的 `authorization_id: &str` 即授权页返回的 `authorizationId`。
+- 方法都定义在 `CregisCdkClient` 上；「签名」列 `Basic` / `Resource` 表示使用的签名类型，参数中的 `authorization_id: &str` 即授权页返回的 `authorizationId`。
 - 以下示例中的 `client` 与 `authorization_id` 沿用[快速开始](#快速开始)中已创建的变量。
 - 响应信封为 `{ "code": …, "message": …, "data": …, "traceId": … }`；`code` 为 `0` 或 `200` 视为成功，`data` 会被解包为对应返回类型。
 - 请求中的可选字段均为 `Option<T>`，`None` 不参与序列化。
@@ -854,9 +854,9 @@ assert!(ok);
 - 可重试时请配合退避重试，并注意业务幂等（`orderId` / `businessId`）。
 
 ```rust
-use openplatform_sdk::{CreatePayoutRequest, CregisClient, Error, ErrorCode};
+use openplatform_sdk::{CreatePayoutRequest, CregisCdkClient, Error, ErrorCode};
 
-fn submit_payout(client: &CregisClient, authorization_id: &str, request: &CreatePayoutRequest) {
+fn submit_payout(client: &CregisCdkClient, authorization_id: &str, request: &CreatePayoutRequest) {
     match client.create_payout(authorization_id, request) {
         Ok(task) => println!("payout task: {} ({})", task.task_id, task.state),
         Err(Error::Api(err)) if err.code == ErrorCode::CustodyStateError => {

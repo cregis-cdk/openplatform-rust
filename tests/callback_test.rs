@@ -8,7 +8,7 @@ use sha2::Sha256;
 
 use common::{test_config, TEST_APP_ID, TEST_APP_SECRET};
 use openplatform_sdk::{
-    CallbackHeaders, CallbackRequest, CallbackService, CregisClient, Error, ErrorCode, SdkConfig,
+    CallbackHeaders, CallbackRequest, CallbackService, CregisCdkClient, Error, ErrorCode, SdkConfig,
     VerifySignatureParams,
 };
 
@@ -76,11 +76,11 @@ fn now_ms() -> u64 {
         .as_millis() as u64
 }
 
-fn client() -> CregisClient {
-    CregisClient::new(test_config("http://127.0.0.1:1")).unwrap()
+fn client() -> CregisCdkClient {
+    CregisCdkClient::new(test_config("http://127.0.0.1:1")).unwrap()
 }
 
-fn client_with_tolerance(tolerance_ms: u64) -> CregisClient {
+fn client_with_tolerance(tolerance_ms: u64) -> CregisCdkClient {
     let config = SdkConfig::builder()
         .base_url("http://127.0.0.1:1")
         .app_id(TEST_APP_ID)
@@ -88,7 +88,7 @@ fn client_with_tolerance(tolerance_ms: u64) -> CregisClient {
         .callback_timestamp_tolerance_ms(tolerance_ms)
         .build()
         .unwrap();
-    CregisClient::new(config).unwrap()
+    CregisCdkClient::new(config).unwrap()
 }
 
 fn make_request(
@@ -295,7 +295,7 @@ fn headers_from_pairs_is_case_insensitive() {
     assert_eq!(headers.signature.as_deref(), Some("sha256=abc"));
 }
 
-// ============ CregisClient callback verification ============
+// ============ CregisCdkClient callback verification ============
 
 #[test]
 fn verify_callback_accepts_valid_request() {
