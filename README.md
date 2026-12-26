@@ -1,3 +1,5 @@
+<p align="center"><a href="./README.en.md">English</a> | 简体中文</p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cregis-cdk/.github/main/assets/logo-horizontal-white.svg">
