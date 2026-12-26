@@ -11,8 +11,8 @@ use common::{
 };
 use openplatform_sdk::{
     calculate_basic_signature, calculate_resource_signature, AccountAddressVO, AddUserRequest,
-    CreatePayoutRequest, CreateTreasuryUnitRequest, CreateUnitAddressRequest, CregisCdkClient, Error,
-    ErrorCode, GetAuthorizationUrlRequest, GetUnitAddressRequest, MerchantRegisterRequest,
+    CreatePayoutRequest, CreateTreasuryUnitRequest, CreateUnitAddressRequest, CregisCdkClient,
+    Error, ErrorCode, GetAuthorizationUrlRequest, GetUnitAddressRequest, MerchantRegisterRequest,
     PaginationQuery, PayTo, QueryCondition, SdkConfig, SubmitTaskRequest, TaskDetailQuery,
     TaskListQuery, UnitAccount, WhiteListCreateRequest,
 };

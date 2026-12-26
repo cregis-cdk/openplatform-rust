@@ -8,8 +8,8 @@ use sha2::Sha256;
 
 use common::{test_config, TEST_APP_ID, TEST_APP_SECRET};
 use openplatform_sdk::{
-    CallbackHeaders, CallbackRequest, CallbackService, CregisCdkClient, Error, ErrorCode, SdkConfig,
-    VerifySignatureParams,
+    CallbackHeaders, CallbackRequest, CallbackService, CregisCdkClient, Error, ErrorCode,
+    SdkConfig, VerifySignatureParams,
 };
 
 const TIMESTAMP: &str = "1713600000000";
