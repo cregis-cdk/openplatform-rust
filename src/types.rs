@@ -12,20 +12,6 @@ use serde_json::Value;
 
 // ============ Core Types ============
 
-/// Response envelope wrapper used by the gateway (internal wire format).
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
-pub(crate) struct ApiEnvelope {
-    #[serde(default)]
-    pub code: Option<i64>,
-    #[serde(default)]
-    pub message: Option<String>,
-    #[serde(default)]
-    pub data: Option<Value>,
-    #[serde(default)]
-    pub trace_id: Option<String>,
-}
-
 /// Generic paginated response.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
