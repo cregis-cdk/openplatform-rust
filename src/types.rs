@@ -92,18 +92,6 @@ pub struct OAuthToken {
     pub token_type: String,
 }
 
-/// Authorization result.
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
-pub struct AuthorizationResult {
-    #[serde(default)]
-    pub authorize_id: String,
-    #[serde(default)]
-    pub authorize_url: Option<String>,
-    #[serde(default)]
-    pub expires_in: Option<i64>,
-}
-
 /// Request for `get_authorization_url`.
 ///
 /// Note: the deprecated `redirectUri` field is never sent to the gateway; the
