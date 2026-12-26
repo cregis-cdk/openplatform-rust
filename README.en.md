@@ -50,7 +50,7 @@ The OpenPlatform supports three access modes. **The vault runtime environment (T
 - All enterprises created **through third-party platform APIs** (`merchant/register`) are of the **SHARED shared TEE type**, with two sharing modes:
   - **Public security domain**: when there is no independent DEDICATED enterprise providing a TEE environment, the enterprise shares the platform's public TEE security environment.
   - **Private security domain**: when the business service provider (developer) has registered a DEDICATED enterprise in Custody, the enterprises it creates on behalf of merchants share that independent TEE (private security domain).
-- Mode 3's `belongToResourceKey` is automatically injected by the gateway based on the authorization record / application binding; callers **cannot specify `envMode` / `hostEcode` themselves** (the gateway strips these two fields).
+- In mode 3, the environment of hosted enterprises is determined automatically by the host enterprise authorization — no environment parameters are needed.
 - Corresponding SDK methods: authorization via `client.get_authorization_url(...)`; creating an enterprise on behalf in mode 3 via `client.register_merchant_with_authorization(&request, authorization_id)`.
 
 ---
@@ -408,8 +408,8 @@ let board = client.init_board(
 
 > **`authorizationId` is optional for `register_merchant`**:
 > - `register_merchant` is called without `authorizationId` and uses Basic signing;
-> - `register_merchant_with_authorization` takes an `authorizationId` and uses Resource signing, carrying it in `basic.authorizationId`. The gateway verifies the authorization record and injects `belongToResourceKey` accordingly (`belongToResourceKey` is resolved by the gateway and cannot be specified by the caller).
-> - Typical scenario: hosting a customer enterprise's vault in the **DEDICATED enterprise TEE** environment already enabled for that enterprise — just pass that enterprise's `authorizationId`. `MerchantRegisterRequest` does not contain `envMode` / `hostEcode` fields; even if passed, these fields are stripped by the gateway and cannot be specified by the caller.
+> - `register_merchant_with_authorization` takes an `authorizationId` and uses Resource signing, carrying it in `basic.authorizationId`; the gateway validates the authorization record and determines the ownership.
+> - Typical scenario: to host a customer enterprise's vault in the **DEDICATED enterprise TEE** environment already enabled for that enterprise, just pass that enterprise's `authorizationId`.
 > - `MerchantRegisterResult`: `ecode`, `vault_code`, `authorized_id` (returned on first registration; it is the `authorizationId` and can be used directly as the `authorizationId` afterward), `resource_access_key`, `already_exists`, `merchant`.
 > - `update_board` goes through the approval flow and returns an approval task `WCCIPCmdAuditTask` (not the updated Board); all `UpdateBoardRequest` fields are optional.
 
