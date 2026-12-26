@@ -339,6 +339,8 @@ Low-level helper functions and types exported by the SDK (usable standalone for 
 
 ### OAuth Authorization
 
+> The authorization page language is carried by the returned `authorizeUrl`: the gateway writes a `language` parameter based on the request language (`Accept-Language`, `zh` / `en`), and the authorization page follows it automatically — no extra parameter is needed.
+
 | Method | HTTP Path | Signature | Returns |
 |------|-----------|------|------|
 | `get_authorization_url(&GetAuthorizationUrlRequest)` | `/api/thirdparty/oauth/authorizeUrl` | Basic | `GetAuthorizationUrlResult` |
