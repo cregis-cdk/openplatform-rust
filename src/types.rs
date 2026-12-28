@@ -845,7 +845,6 @@ pub struct OwnerUser {
 #[serde(rename_all = "camelCase")]
 pub struct MerchantRegisterRequest {
     pub legal_name: String,
-    pub app_id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub alias: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

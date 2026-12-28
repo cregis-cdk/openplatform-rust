@@ -336,7 +336,6 @@ fn register_merchant_supports_basic_and_resource_signing() {
 
     let request = MerchantRegisterRequest {
         legal_name: "Acme".into(),
-        app_id: TEST_APP_ID.into(),
         ..Default::default()
     };
 
@@ -359,7 +358,7 @@ fn register_merchant_supports_basic_and_resource_signing() {
     assert_basic_signature(&basic_call);
     assert_eq!(
         basic_call.body["business"],
-        json!({ "legalName": "Acme", "appId": TEST_APP_ID })
+        json!({ "legalName": "Acme" })
     );
 
     let resource_call = server.request(1);
