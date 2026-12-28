@@ -23,7 +23,7 @@
 
 ## 简介
 
-Cregis Custody OpenPlatform 的官方 Rust SDK，crate 名 `openplatform-sdk`、库名 `openplatform_sdk`，当前版本 `0.1.0`。覆盖 **OAuth 授权、商户 / 用户 / Board、财务单元（Treasury Unit）、地址、币种 / 资金控制 / 白名单、出金 / 归集、任务审批、交易记录查询、回调验签** 全部 26 个业务接口（27 个客户端方法）。
+Cregis Custody OpenPlatform 的官方 Rust SDK，crate 名 `openplatform-sdk`、库名 `openplatform_sdk`，当前版本 `0.1.1`。覆盖 **OAuth 授权、商户 / 用户 / Board、财务单元（Treasury Unit）、地址、币种 / 资金控制 / 白名单、出金 / 归集、任务审批、交易记录查询、回调验签** 全部 26 个业务接口（27 个客户端方法）。
 
 - **纯同步 API**：基于 `reqwest` blocking + rustls，不依赖系统 OpenSSL，无需 async 运行时；`CregisCdkClient` 为 `Send + Sync`，可放入 `Arc` 在多线程中共享
 - **自动签名**：Basic（OAuth、无授权注册商户）与 Resource（业务接口，`basic.authorizationId`）；`timestamp`、`nonce` 与签名自动生成
@@ -302,9 +302,9 @@ SDK 业务方法会自动生成 `timestamp`、`nonce` 与签名，无需手动�
 | 请求头 | 值 |
 |--------|-----|
 | `Content-Type` | `application/json` |
-| `User-Agent` | `github.com/cregis-cdk/openplatform-rust/0.1.0 (rust)` |
+| `User-Agent` | `github.com/cregis-cdk/openplatform-rust/0.1.1 (rust)` |
 | `X-SDK-Name` | `github.com/cregis-cdk/openplatform-rust` |
-| `X-SDK-Version` | `0.1.0` |
+| `X-SDK-Version` | `0.1.1` |
 | `X-SDK-Language` | `rust` |
 
 对应导出常量：`SDK_NAME`、`SDK_VERSION`、`SDK_LANGUAGE` 与 `user_agent()`。

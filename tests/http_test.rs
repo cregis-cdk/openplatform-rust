@@ -25,7 +25,7 @@ fn assert_sdk_headers(request: &RecordedRequest) {
     );
     assert_eq!(
         request.headers.get("user-agent").map(String::as_str),
-        Some("github.com/cregis-cdk/openplatform-rust/0.1.0 (rust)")
+        Some("github.com/cregis-cdk/openplatform-rust/0.1.1 (rust)")
     );
     assert_eq!(
         request.headers.get("x-sdk-name").map(String::as_str),
@@ -33,7 +33,7 @@ fn assert_sdk_headers(request: &RecordedRequest) {
     );
     assert_eq!(
         request.headers.get("x-sdk-version").map(String::as_str),
-        Some("0.1.0")
+        Some("0.1.1")
     );
     assert_eq!(
         request.headers.get("x-sdk-language").map(String::as_str),

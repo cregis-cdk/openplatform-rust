@@ -23,7 +23,7 @@
 
 ## Introduction
 
-The official Rust SDK for Cregis Custody OpenPlatform. The crate name is `openplatform-sdk`, the library name is `openplatform_sdk`, and the current version is `0.1.0`. It covers all 26 business endpoints (27 client methods) across **OAuth authorization, merchant / user / Board, treasury units, addresses, coins / fund control / whitelist, payout / pooling, task approval, transaction record queries, and callback signature verification**.
+The official Rust SDK for Cregis Custody OpenPlatform. The crate name is `openplatform-sdk`, the library name is `openplatform_sdk`, and the current version is `0.1.1`. It covers all 26 business endpoints (27 client methods) across **OAuth authorization, merchant / user / Board, treasury units, addresses, coins / fund control / whitelist, payout / pooling, task approval, transaction record queries, and callback signature verification**.
 
 - **Purely synchronous API**: built on `reqwest` blocking + rustls, no dependency on system OpenSSL, and no async runtime required; `CregisCdkClient` is `Send + Sync` and can be shared across threads in an `Arc`
 - **Automatic signing**: Basic (OAuth, merchant registration without authorization) and Resource (all other business endpoints, `basic.authorizationId`); `timestamp`, `nonce`, and signatures are generated automatically
@@ -305,9 +305,9 @@ Each request carries identification information consistent with the Node SDK:
 | Header | Value |
 |--------|-------|
 | `Content-Type` | `application/json` |
-| `User-Agent` | `github.com/cregis-cdk/openplatform-rust/0.1.0 (rust)` |
+| `User-Agent` | `github.com/cregis-cdk/openplatform-rust/0.1.1 (rust)` |
 | `X-SDK-Name` | `github.com/cregis-cdk/openplatform-rust` |
-| `X-SDK-Version` | `0.1.0` |
+| `X-SDK-Version` | `0.1.1` |
 | `X-SDK-Language` | `rust` |
 
 Corresponding exported constants: `SDK_NAME`, `SDK_VERSION`, `SDK_LANGUAGE`, and `user_agent()`.

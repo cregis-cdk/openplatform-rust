@@ -1,6 +1,6 @@
 [package]
 name = "openplatform-sdk"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Cregis OpenPlatform SDK for Rust"
 license = "MIT"
