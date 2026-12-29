@@ -356,10 +356,7 @@ fn register_merchant_supports_basic_and_resource_signing() {
     let basic_call = server.request(0);
     assert_eq!(basic_call.path, "/api/thirdparty/merchant/register");
     assert_basic_signature(&basic_call);
-    assert_eq!(
-        basic_call.body["business"],
-        json!({ "legalName": "Acme" })
-    );
+    assert_eq!(basic_call.body["business"], json!({ "legalName": "Acme" }));
 
     let resource_call = server.request(1);
     assert_eq!(resource_call.path, "/api/thirdparty/merchant/register");
